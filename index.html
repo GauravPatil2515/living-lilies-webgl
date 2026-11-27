@@ -822,6 +822,8 @@ function frameLoop(now) {
 
   const asp = cv.width / cv.height;
 
+  // CRITICAL: in WebGL, gl.clear(DEPTH_BUFFER_BIT) is masked by depthMask. If depthMask is false, the depth buffer is never cleared!
+  gl.depthMask(true);
   gl.clearColor(0.02, 0.025, 0.035, 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
